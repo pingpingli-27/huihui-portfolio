@@ -1,0 +1,175 @@
+.brand-book { max-width: 1110px; margin: 0 auto; }
+.book-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 12px auto 25px;
+}
+.book-toolbar[hidden], .book-pagination[hidden], .book-binding[hidden],
+.brand-book .file-card[hidden] { display: none; }
+.book-views, .book-pagination { display: flex; align-items: center; gap: 7px; }
+.book-views {
+  padding: 4px;
+  background: #f3ebdc;
+  box-shadow: 0 1px 3px #58403529;
+  border: 1px solid #aa948449;
+  border-radius: 5px;
+}
+.book-toolbar button {
+  min-height: 39px;
+  padding: 4px 11px;
+  color: var(--ink);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  font: 400 15px/1.25 'Brand MaiCai', var(--font);
+  cursor: pointer;
+}
+.book-toolbar button:not(:disabled):hover { background: #f6eee2; }
+.book-toolbar button[aria-pressed="true"] {
+  border-color: #a9757133;
+  background: #eac9cc;
+  box-shadow: 0 1px 2px #64483a24;
+}
+.book-toolbar button:disabled { color: #78695d; opacity: .65; cursor: default; }
+.book-toolbar button:focus-visible { outline: 2px solid #4a6b57; outline-offset: 2px; }
+.book-pagination button:not(:disabled) {
+  background: #faf4e8;
+  border-color: #ac998361;
+  box-shadow: 1px 1px 2px #654a3627;
+}
+.book-pagination output {
+  min-width: 68px;
+  color: #654d3e;
+  text-align: center;
+  font: 600 14px/1.3 'Courier New', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.brand-book[data-layout="bound"] { max-width: 990px; }
+[data-layout="bound"] .book-stage {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  perspective: 1550px;
+  perspective-origin: 29% 47%;
+  --binding-hole: 18px;
+}
+[data-layout="bound"] .book-stage::before,
+[data-layout="bound"] .book-stage::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+[data-layout="bound"] .book-stage::before {
+  z-index: -2;
+  inset: -5px -10px -13px -9px;
+  border: 1px solid #9aaaae;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #a8c0c1c4, #bdd2d2d4), url('brand-looseleaf-paper.png') center / 430px;
+  transform: rotate(.45deg);
+  box-shadow: 4px 8px 13px #59463736;
+}
+[data-layout="bound"] .book-stage::after {
+  z-index: -1;
+  inset: 2px -4px -6px 4px;
+  background: #f1e7d7;
+  box-shadow: 0 2px #d4c4b1, 0 4px #f9f2e7, 0 5px #d9cbb9;
+}
+[data-layout="bound"] .book-stage .archive,
+[data-layout="bound"] .book-stage .brand-operations { display: contents; }
+[data-layout="bound"] .book-stage .operations-heading { display: none; }
+
+.brand .brand-book[data-layout="bound"] .file-card {
+  grid-area: 1 / 1;
+  grid-template-columns: minmax(0, 290px) minmax(0, 465px);
+  gap: clamp(21px, 5vw, 66px);
+  justify-content: center;
+  align-items: center;
+  min-height: 428px;
+  margin: 0;
+  padding: 26px 31px 26px 60px;
+  transform: none;
+  filter: drop-shadow(0 2px 2px #593e3020);
+}
+.brand .brand-book[data-layout="bound"] .community-card {
+  grid-template-columns: minmax(0, 500px);
+}
+.brand .brand-book[data-layout="bound"] .file-card::after {
+  background:
+    linear-gradient(90deg, #dbcbb489, #fffaf219 8%, transparent 95%, #e1d2bb36),
+    url('brand-looseleaf-paper.png') 0 0 / 485px repeat, #f7f5ee;
+  --hole-x: var(--binding-hole);
+  mask-position: 0 0, var(--hole-x) calc(50% - 43.5px),
+    var(--hole-x) calc(50% - 14.5px), var(--hole-x) calc(50% + 14.5px),
+    var(--hole-x) calc(50% + 43.5px);
+}
+[data-layout="bound"] .file-card.first .case-cover { --print-width: 280px; }
+[data-layout="bound"] .file-card.third .case-cover { --print-width: 181px; }
+[data-layout="bound"] .file-card.giveaway-card .case-cover { --print-width: 223px; }
+[data-layout="bound"] .case-copy h2 {
+  font-size: clamp(26px, 3.3vw, 38px);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.book-binding {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: -12px;
+  display: grid;
+  gap: 21px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.book-binding span {
+  display: block;
+  width: calc(var(--binding-hole) + 22px);
+  height: 8px;
+  border-radius: 49% 43% 40% 45%;
+  background: linear-gradient(180deg, #8e8174 0%, #e0d7c8 14%, #fff9ed 31%, #b8afa2 49%, #62584c 84%, #5d544a 100%);
+  box-shadow: 0 2px 3px #433a33a5, inset -3px -1px 2px #554a46b0;
+  transform: rotate(-2deg);
+}
+
+.page-turn {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  transform-origin: calc(var(--binding-hole) + 8.5px) center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.brand .brand-book[data-layout="bound"] .page-turn .file-card,
+.page-turn-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.page-turn-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(270deg, #bca98e80, #fcf5e740 12%, #e8d8c955 99%),
+    url('brand-looseleaf-paper.png') 0 0 / 485px repeat, #f7f5ee;
+  box-shadow: 0 3px 7px #604c3233;
+}
+
+@media (max-width: 720px) {
+  .book-toolbar { margin: 8px 0 19px; }
+  .brand-book[data-layout="bound"] { max-width: 480px; }
+  [data-layout="bound"] .book-stage { --binding-hole: 7px; perspective: 1000px; }
+  .book-binding { left: -9px; }
+  .book-binding span { width: calc(var(--binding-hole) + 19px); }
+  .brand .brand-book[data-layout="bound"] .file-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    min-height: 0;
+    padding: 19px 17px 22px 34px;
+  }
+  [data-layout="bound"] .file-card.first .case-cover { --print-width: 215px; }
+  [data-layout="bound"] .file-card.second .case-cover { --print-width: 205px; }
+  [data-layout="bound"] .file-card.third .case-cover { --print-width: 148px; }
+  [data-layout="bound"] .file-card.giveaway-card .case-cover { --print-width: 180px; }
+}

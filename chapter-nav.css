@@ -1,0 +1,18 @@
+.top.chapter-top {
+  background: #f8f7f3;
+  border-bottom: 1px solid #d9d5cb;
+}
+.chapter-top .volume { display: none; }
+.chapter-top .top-inner nav {
+  font: 400 14px/1.4 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+.chapter-top .top-inner nav a {
+  color: #646057;
+}
+.chapter-top .top-inner nav a[aria-current] {
+  background: transparent;
+  transform: none;
+  border-radius: 0;
+  color: #2f2b25;
+  box-shadow: inset 0 -1px 0 #4a4e42;
+}

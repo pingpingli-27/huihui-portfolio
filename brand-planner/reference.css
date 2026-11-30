@@ -39,11 +39,11 @@ body.brand::after { opacity: .06; }
 }
 .cover-bands::before, .cover-bands::after { background: var(--clean) center / 100% 100% no-repeat; }
 .cover-type { position: absolute; inset: 0; color: #fff6d9; }
-.cover-type h1, .cover-type p, .cover-type span { position: absolute; transform: rotate(-3.6deg); }
-.cover-type h1 {
+.cover-type #planner-title, .cover-type p, .cover-type span { position: absolute; transform: rotate(-3.6deg); }
+.cover-type #planner-title {
   left: 19.6%; top: 35.2%; color: #fff7dd; font: 400 3cqw/1.18 'Brand MaiCai', var(--font);
 }
-.cover-type h1::before, .cover-type h1::after { content: none; }
+.cover-type #planner-title::before, .cover-type #planner-title::after { content: none; }
 .cover-type p { left: 16%; top: 43.6%; font: 400 4.18cqw/1 'Snell Roundhand', 'Apple Chancery', cursive; }
 .cover-type span { left: 22.4%; top: 72.2%; font: 400 1.1cqw/1 'Courier New', monospace; letter-spacing: .31em; }
 .cover-photos {

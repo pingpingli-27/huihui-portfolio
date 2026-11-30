@@ -16,6 +16,9 @@ const index = Array.from(inside.querySelectorAll('[data-page]'));
 const previous = inside.querySelector('[data-step="-1"]');
 const next = inside.querySelector('[data-step="1"]');
 const count = inside.querySelector('output');
+const archive = document.querySelector('.archive-index');
+const archiveCases = [...archive.querySelectorAll('[data-archive-case]')];
+const archiveViews = [...document.querySelectorAll('[data-archive-view]')];
 const modeButtons = Array.from(document.querySelectorAll('[data-planner-view]'));
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let active = 0;
@@ -31,6 +34,18 @@ function showLeft(number) {
   parked.hidden = !key;
   pocket.inert = Boolean(key);
   inside.toggleAttribute('data-spread', Boolean(key));
+}
+
+function syncArchive() {
+  const mode = document.body.dataset.plannerMode;
+  archiveCases.forEach((button, i) => {
+    if (mode === 'open' && i === active) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  });
+  archiveViews.forEach(button => {
+    const view = mode === 'flat' ? 'flat' : 'book';
+    button.setAttribute('aria-pressed', String(button.dataset.archiveView === view));
+  });
 }
 
 function showPage(number) {
@@ -49,9 +64,11 @@ function showPage(number) {
   count.value = end ? `第 ${pages.length} 页背面` : `${active + 1} / ${pages.length}`;
   picker.hidden = inside.hidden || active === 0;
   picker.value = '';
+  syncArchive();
 }
 
 function showMode(mode) {
+  document.body.dataset.plannerMode = mode;
   cover.hidden = mode !== 'closed';
   inside.hidden = mode !== 'open';
   flat.hidden = mode !== 'flat';
@@ -60,7 +77,9 @@ function showMode(mode) {
     button.hidden = mode === 'closed' || button.dataset.plannerView === mode;
   });
   if (mode === 'closed') openButton.focus({preventScroll: true});
-  if (mode === 'open') (active ? picker : index[active]).focus({preventScroll: true});
+  syncArchive();
+  if (mode === 'open') (archiveCases[active] || previous).focus({preventScroll: true});
+  if (mode === 'flat') archiveViews[1].focus({preventScroll: true});
 }
 
 function finishPage(number, origin) {
@@ -258,4 +277,30 @@ flat.addEventListener('click', event => {
   const button = event.target.closest('[data-case-back], .flat-front');
   if (button) turnFlatSheet(button.closest('.flat-sheet'), button.hasAttribute('data-case-back'));
 });
+archive.addEventListener('click', event => {
+  const button = event.target.closest('[data-archive-case]');
+  if (event.target.closest('[data-archive-close]') && !leafTurn) {
+    showMode('closed');
+    return;
+  }
+  if (!button || openButton.disabled) return;
+  const number = Number(button.dataset.archiveCase);
+  const mode = document.body.dataset.plannerMode;
+  if (mode === 'flat') {
+    flat.querySelectorAll('.flat-sheet')[number].scrollIntoView();
+  } else if (mode === 'closed') {
+    showPage(number);
+    showMode('open');
+  } else {
+    turnPage(number, button);
+  }
+});
+archiveViews.forEach(button => button.addEventListener('click', async () => {
+  if (openButton.disabled) return;
+  await leafTurn;
+  const mode = document.body.dataset.plannerMode;
+  if (button.dataset.archiveView === 'flat' && mode !== 'flat') showMode('flat');
+  if (button.dataset.archiveView === 'book' && mode === 'flat') showMode('open');
+  if (button.dataset.archiveView === 'book' && mode === 'closed') openButton.click();
+}));
 showPage(0);

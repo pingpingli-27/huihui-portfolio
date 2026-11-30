@@ -2,6 +2,39 @@
   --open-book-photo: url('open-unclipped.jpg');
   --looseleaf: var(--open-book-photo) 91.35% 53% / 245% 114% no-repeat;
 }
+
+.brand[data-planner-mode]:not([data-planner-mode="flat"]) {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+  overflow: clip;
+}
+
+.brand[data-planner-mode]:not([data-planner-mode="flat"]) .planner-main {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: 100%;
+  margin-block: 0;
+  padding-block: clamp(6px, 1.45dvh, 14px) clamp(9px, 2.5dvh, 24px);
+}
+
+.brand[data-planner-mode]:not([data-planner-mode="flat"]) .planner-scene {
+  container-type: size;
+}
+
+.brand[data-planner-mode]:not([data-planner-mode="flat"]) .planner-scene > :is(.planner-cover, .planner-open) {
+  width: min(100cqw, calc(100cqh * 992 / 634));
+  margin-inline: auto;
+}
+
+.brand[data-planner-mode]:not([data-planner-mode="flat"]) .planner-scene[data-opening] .planner-open {
+  inset-inline: 0;
+}
+
+.brand[data-planner-mode]:not([data-planner-mode="flat"]) > .site-footer {
+  grid-row: 3;
+}
+
 .planner-picker {
   max-width: 110px;
   margin-right: 6px;
@@ -205,6 +238,6 @@
 @media (max-width: 740px) {
   .planner-flat { padding-inline: 15px; }
   .flat-sheets { grid-template-columns: minmax(0, 1fr); gap: 22px; max-width: 495px; margin: auto; }
-  .flat-sheet { min-height: 415px; }
+  .flat-sheet { width: 100%; min-height: 415px; }
   .flat-sheet .case-actions :is(a, button) { padding-inline: 8px; }
 }

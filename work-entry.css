@@ -1,0 +1,46 @@
+.featured-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  gap: clamp(22px, 4vw, 52px);
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+}
+.featured-work a { text-decoration: none; }
+.feature-card {
+  display: grid;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 30px);
+  padding: clamp(12px, 1.8vw, 22px);
+  background: #efe6d4;
+  border: 1px solid #dbccb3;
+}
+.feature-photo { padding: 6px; background: #fffaf0; box-shadow: 0 3px 9px #3b2a2030; }
+.feature-photo img { width: 100%; }
+.featured-work .feature-category { color: var(--moss); font-size: 13px; }
+.featured-work h3 { margin: 5px 0 8px; font-weight: 400; line-height: 1.25; }
+.feature-copy h3 { font-size: clamp(23px, 2.85vw, 38px); }
+.feature-summary, .feature-result { font: 400 14px/1.55 "PingFang SC", system-ui, sans-serif; color: var(--muted); }
+.featured-work .feature-result { margin-top: 9px; }
+.feature-result strong { color: var(--ink); font-weight: 650; white-space: nowrap; }
+.feature-link { display: inline-block; margin-top: 16px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.related-work { list-style: none; padding: 0; margin: 0; }
+.related-work li { border-bottom: 1px solid var(--rule); }
+.related-work a { display: grid; grid-template-columns: 63px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 0; }
+.related-work li:first-child a { padding-top: 0; }
+.related-work h3 { font-size: clamp(17px, 1.8vw, 24px); text-wrap: balance; }
+.related-photo { height: 90px; padding: 5px; background: var(--pink); }
+.related-photo.blue { background: var(--blue); }
+.related-photo img { width: 100%; height: 100%; object-fit: contain; }
+.related-arrow { font: 18px/1 system-ui, sans-serif; color: var(--moss); }
+.featured-work a:hover h3 { text-decoration: underline; text-underline-offset: .19em; }
+
+@media (max-width: 820px) {
+  .featured-work { grid-template-columns: minmax(0, 1fr); }
+  .feature-card { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); }
+  .related-work li:first-child a { padding-top: 8px; }
+}
+@media (max-width: 540px) {
+  .feature-card { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); }
+  .feature-summary, .feature-result { font-size: 13px; }
+}

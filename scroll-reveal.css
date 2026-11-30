@@ -1,0 +1,50 @@
+
+[data-reveal] {
+  transition: opacity .46s ease, translate .46s cubic-bezier(.22,.64,.28,1);
+}
+[data-reveal].awaiting-scroll:not(:focus-within) {
+  opacity: .15;
+  translate: 0 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { transition: none; }
+  [data-reveal].awaiting-scroll:not(:focus-within) { opacity: 1; translate: none; }
+}
+
+.scroll-preview .desk-cover {
+  --cover-progress: 0;
+}
+
+.scroll-preview .desk-cover .cover-wordmark {
+  translate: 0 calc(var(--cover-progress) * -18px);
+  scale: calc(1 - var(--cover-progress) * .07);
+}
+
+.scroll-preview .file-brand .desk-sheet {
+  translate: 0 calc(var(--cover-progress) * -21px);
+}
+
+.scroll-preview .file-creator .desk-sheet {
+  translate: 0 calc(max(0, var(--cover-progress) - .12) * -29px);
+}
+
+.scroll-continuation {
+  position: relative;
+  z-index: 6;
+  background: var(--cream);
+  border-top: 1px solid #fffbf1;
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -6px 20px #624e3730;
+}
+
+.scroll-preview .intro { padding-top: 39px; }
+.scroll-preview .art-jump { display: inline-block; margin-top: 8px; font-size: 14px; text-underline-offset: 4px; }
+
+@media (min-width: 760px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .scroll-preview .desk-cover { position: sticky; top: var(--nav-height); }
+}
+
+@media (max-width: 540px) {
+  .scroll-preview .intro { padding-top: 27px; }
+  .scroll-continuation { border-radius: 13px 13px 0 0; }
+}

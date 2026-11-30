@@ -1,29 +1,44 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>品牌内容手帐 · 李慧慧作品集</title>
+  <title>李慧慧｜品牌内容手帐</title>
   <link rel="stylesheet" href="paper.css">
   <link rel="stylesheet" href="brand-case-paper.css">
   <link rel="stylesheet" href="brand-process.css">
-  <link rel="stylesheet" href="brand-planner/reference.css?v=1">
-  <link rel="stylesheet" href="brand-planner/motion.css?v=1">
-  <link rel="stylesheet" href="brand-planner/leaves.css?v=1">
+  <link rel="stylesheet" href="brand-planner/reference.css?v=archive1">
+  <link rel="stylesheet" href="brand-planner/motion.css">
+  <link rel="stylesheet" href="brand-planner/leaves.css?v=2">
   <link rel="preload" as="image" href="brand-planner/open-unclipped.jpg">
   <link rel="preload" as="image" href="brand-planner/cover-released.jpg">
-  <script src="brand-planner/planner.js?v=1" defer></script>
+  <script src="brand-planner/planner.js?v=archive1" defer></script>
 <link rel="stylesheet" href="web-editor/assets/overlays.css"><style>@font-face{font-family:MaiCai;src:url("TaoBaoMaiCaiTi-Regular.woff2") format("woff2");font-display:swap}</style>
-  <link rel="stylesheet" href="contact-pill.css?v=public2">
-  <script src="contact-pill.js?v=public2" defer></script>
+  <link rel="stylesheet" href="contact-pill.css?v=15">
+  <script src="contact-pill.js?v=14" defer></script>
+  <link rel="stylesheet" href="scroll-reveal.css">
+  <script src="scroll-reveal.js" defer></script>
+  <link rel="stylesheet" href="planner-entry.css">
+  <link rel="stylesheet" href="chapter-nav.css">
 </head>
-<body class="brand has-contact-pill" data-we-key="m0">
-<header class="top" data-we-key="m1"><div class="top-inner">
+<body class="brand archive-page" data-planner-mode="closed" data-we-key="m0">
+<header class="top chapter-top" data-we-key="m1"><div class="top-inner">
   <a class="wordmark" href="index.html#home" data-we-key="m2"><span data-editor-text="" data-we-key="t0">HUIHUI </span><span><span data-editor-text="" data-we-key="t1">回到首页</span></span></a>
   <nav aria-label="作品集章节"><a href="brand.html" aria-current="page" data-we-key="m3"><span data-editor-text="" data-we-key="t2">品牌内容档案</span></a><a href="creator.html" data-we-key="m4"><span data-editor-text="" data-we-key="t3">达人合作笔记</span></a><a href="personal.html" data-we-key="m5"><span data-editor-text="" data-we-key="t4">我的生活观察簿</span></a></nav>
   <span class="volume"><span data-editor-text="" data-we-key="t5">SELECTED WORKS</span></span>
 </div></header>
 <main class="planner-main">
-  <div class="planner-tools">
+  <header class="archive-header">
+    <div>
+      <h1>品牌内容档案</h1>
+      <p>小红书内容运营 · 5 个案例</p>
+    </div>
+    <div class="archive-switch" role="group" aria-label="浏览方式">
+      <button type="button" data-archive-view="book" aria-pressed="true">翻阅手帐</button>
+      <button type="button" data-archive-view="flat" aria-pressed="false">平铺浏览</button>
+    </div>
+  </header>
+  <div class="planner-tools" hidden>
     <p>HUIHUI 的品牌内容手帐</p>
     <div>
       <select class="planner-picker" aria-label="跳到案例" hidden>
@@ -48,7 +63,7 @@
       </div>
       <div class="cover-front-face">
     <div class="cover-type">
-      <h1 id="planner-title">品牌内容档案</h1>
+      <h2 id="planner-title">品牌内容档案</h2>
       <p>Brand Stories</p>
       <span>LI HUIHUI</span>
     </div>
@@ -161,11 +176,12 @@
             <div class="case-copy">
               <p class="case-tag">BABLOV / 社群运营</p>
               <h2>敲敲杯群内返场</h2>
-              <p>我负责品牌粉丝群运营。敲敲杯返场时，我把活动时间、群友权益和客服咨询方式写在一张说明里。</p>
-          <dl class="community-note">
-            <div><dt>社群</dt><dd>整理活动通知</dd></div>
-            <div><dt>客服</dt><dd>统一活动答复</dd></div>
-          </dl>
+              <p>我运营 10 余个粉丝群。敲敲杯返场时，把活动时长、群友价和领取方式写在一起，群友向旗舰店客服报口令即可享专属价。</p>
+              <dl class="community-note">
+                <div><dt>返场时间</dt><dd>48 小时</dd></div>
+                <div><dt>群友专属价</dt><dd><s>89 元</s> <strong>45 元</strong></dd></div>
+                <div><dt>当时的领取口令</dt><dd>敲敲返场</dd></div>
+              </dl>
               <div class="case-actions">
                 <button type="button" data-case-back="community-process" title="翻到该案例背面">详细过程</button>
               </div>
@@ -179,9 +195,21 @@
     </section>
   </section>
   </div>
+
+  <nav class="archive-index" aria-label="案例索引">
+    <ul>
+      <li><button type="button" data-archive-case="0">咖啡店自带杯</button></li>
+      <li><button type="button" data-archive-case="1">苹果杯大厦</button></li>
+      <li><button type="button" data-archive-case="2">季度新品合集</button></li>
+      <li><button type="button" data-archive-case="3">毕业季抽奖</button></li>
+      <li><button type="button" data-archive-case="4">社群返场</button></li>
+    </ul>
+    <button type="button" class="archive-close" data-archive-close>合上手帐</button>
+  </nav>
+
   <section class="planner-flat" aria-label="平铺的手帐活页" hidden>
     <div class="flat-sheets">
-      <div class="flat-sheet">
+      <div class="flat-sheet" data-reveal>
         <div class="planner-pages">
           <article class="file-card first" data-we-key="m7">
           <a class="case-cover" href="works/image2.jpeg" target="_blank" rel="noopener" aria-label="查看咖啡店自带杯封面原图" data-we-key="m8">
@@ -200,7 +228,7 @@
         </article>
         </div>
       </div>
-      <div class="flat-sheet">
+      <div class="flat-sheet" data-reveal>
         <div class="planner-pages">
           <article class="file-card second" data-we-key="m12">
           <a class="case-cover" href="works/image8.jpeg" target="_blank" rel="noopener" aria-label="查看苹果杯大厦封面原图" data-we-key="m13">
@@ -219,7 +247,7 @@
         </article>
         </div>
       </div>
-      <div class="flat-sheet">
+      <div class="flat-sheet" data-reveal>
         <div class="planner-pages">
           <article class="file-card third" data-we-key="m17">
           <a class="case-cover" href="works/image7.jpeg" target="_blank" rel="noopener" aria-label="查看季度杯款合集笔记原图" data-we-key="m18">
@@ -238,7 +266,7 @@
         </article>
         </div>
       </div>
-      <div class="flat-sheet">
+      <div class="flat-sheet" data-reveal>
         <div class="planner-pages">
           <article class="file-card second giveaway-card">
             <a class="case-cover" href="works/image11.jpeg" target="_blank" rel="noopener" aria-label="查看毕业季抽奖封面原图">
@@ -261,17 +289,18 @@
           </article>
         </div>
       </div>
-      <div class="flat-sheet">
+      <div class="flat-sheet" data-reveal>
         <div class="planner-pages">
           <article class="file-card third community-card">
             <div class="case-copy">
               <p class="case-tag">BABLOV / 社群运营</p>
               <h2>敲敲杯群内返场</h2>
-              <p>我负责品牌粉丝群运营。敲敲杯返场时，我把活动时间、群友权益和客服咨询方式写在一张说明里。</p>
-          <dl class="community-note">
-            <div><dt>社群</dt><dd>整理活动通知</dd></div>
-            <div><dt>客服</dt><dd>统一活动答复</dd></div>
-          </dl>
+              <p>我运营 10 余个粉丝群。敲敲杯返场时，把活动时长、群友价和领取方式写在一起，群友向旗舰店客服报口令即可享专属价。</p>
+              <dl class="community-note">
+                <div><dt>返场时间</dt><dd>48 小时</dd></div>
+                <div><dt>群友专属价</dt><dd><s>89 元</s> <strong>45 元</strong></dd></div>
+                <div><dt>当时的领取口令</dt><dd>敲敲返场</dd></div>
+              </dl>
               <div class="case-actions">
                 <button type="button" data-case-back="community-process" title="翻到该案例背面">详细过程</button>
               </div>
@@ -288,7 +317,7 @@
       <p class="case-tag">BABLOV / 矩阵号从零起步</p>
       <h2 tabindex="-1">把双饮口杯拍进咖啡店</h2>
     </div>
-    <div class="process-layout">
+    <div class="process-layout has-photo">
       <div class="process-copy">
         <section>
           <h3>我怎么选题</h3>
@@ -300,9 +329,14 @@
         </section>
         <section>
           <h3>一周后，我又拍了同款</h3>
-          <p>我用“被 50w 人看过的自带杯要换新了”接上首篇，让刷到后续的人能认出是同一只杯子。</p>
+          <p>我用“被 50w 人看过的自带杯要换新了”接上首篇，让刷到后续的人能认出是同一只杯子。第二篇获得 1.76 万次阅读。</p>
         </section>
       </div>
+      <figure class="process-photo">
+        <img src="works/image3.jpeg" alt="小红书数据中心显示 7 月 3 日首篇和 7 月 10 日后续笔记的标题及数据">
+        <figcaption>首篇与后续笔记的后台截图</figcaption>
+      </figure>
+      <a class="process-related" href="coffee-cup.html">查看完整案例</a>
     </div>
     </article>
   </template>
@@ -386,47 +420,61 @@
     <div class="process-copy">
       <section>
         <h3>我的日常运营范围</h3>
-        <p>我负责品牌粉丝群的运营。敲敲杯返场时，我要把群里的活动消息和旗舰店客服的领取流程接起来。</p>
+        <p>我负责 10 余个品牌粉丝群的运营。敲敲杯返场时，我要把群里的活动消息和旗舰店客服的领取流程接起来。</p>
       </section>
       <section>
         <h3>我怎么把福利说清楚</h3>
-        <p>我把活动时间、可享权益和咨询方式放在同一条消息里，方便群友回查。</p>
+        <p>我把三件事放在一起讲清楚。返场开放 48 小时，群友可享 45 元专属价，领取时要向旗舰店客服报“敲敲返场”。</p>
       </section>
       <section>
         <h3>从群消息到领取</h3>
-        <p>我把群内说明和客服的答复统一起来，减少群友在两个渠道之间重复询问。</p>
+        <p>群友看完活动消息，就能直接去旗舰店找客服。客服能根据口令识别返场活动，承接群友从 89 元到 45 元的专属优惠。</p>
       </section>
     </div>
     </article>
   </template>
 </main>
-<footer data-we-key="m22"><span><span data-editor-text="" data-we-key="t28">LI HUIHUI / PORTFOLIO</span></span><span><span data-editor-text="" data-we-key="t29">李慧慧的作品档案</span></span></footer>
-
-
-<!-- Contact shortcuts -->
-<nav class="contact-pill" aria-label="底部快捷入口">
-  <a class="pill-action pill-home" href="index.html#home" aria-label="首页">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="house-fill" d="M3.8 10.3 10 4.6a3 3 0 0 1 4 0l6.2 5.7v7.9a2.2 2.2 0 0 1-2.2 2.2H6a2.2 2.2 0 0 1-2.2-2.2z"/><path class="house-door" d="M10 20v-4.8a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V20"/></svg>
-    <span class="pill-caption" aria-hidden="true">首页</span>
-  </a>
-  <a class="pill-action pill-phone" href="tel:13858586583" aria-label="电话" aria-describedby="dock-phone-value">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.3 4.1 1.9 3.6c.2.4.2.9-.1 1.3l-1.7 1.8c1 2.2 2.7 4 5 5l1.8-1.7c.4-.3.9-.3 1.3-.1l3.3 1.9c.6.4.9.8.8 1.6l-.3 2.3c-.1.8-.7 1.3-1.5 1.3C10.1 21.1 3 13.9 3 4.7c0-.8.5-1.5 1.3-1.6l2.5-.3c.7-.1 1.1.1 1.5.7z"/></svg>
-    <span class="pill-caption" id="dock-phone-value">13858586583</span>
-  </a>
-  <button class="pill-action pill-wechat" type="button" aria-haspopup="dialog" aria-controls="wechat-contact" aria-label="微信">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9 16.1c-.7.2-1.4.3-2.2.3-1 0-1.7-.1-2.4-.4l-3 1.1.7-2.4a5.8 5.8 0 0 1-2-4.3c0-3.3 3-6 6.7-6 3.2 0 5.8 1.9 6.5 4.5"/><path d="M14 20.6c.8.3 1.4.4 2.2.4.8 0 1.5-.1 2.1-.4l2.7 1-.7-2.1a4.6 4.6 0 0 0 1.5-3.3c0-2.7-2.4-4.8-5.6-4.8s-5.6 2.1-5.6 4.8c0 1.9 1.5 3.6 3.4 4.4Z"/><path d="M7.7 9.9h.1m4-.1h.1m2.6 6h.1m3.6-.1h.1"/></svg>
-    <span class="pill-caption" aria-hidden="true">微信</span>
-  </button>
-  <a class="pill-action pill-email" href="mailto:2536979602@qq.com" aria-label="邮箱" aria-describedby="dock-email-value">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5.6" width="17.6" height="12.8" rx="2.4"/><path d="m4.2 7.4 6.8 5.3a1.6 1.6 0 0 0 2 0l6.8-5.3"/></svg>
-    <span class="pill-caption" id="dock-email-value">2536979602@qq.com</span>
-  </a>
-</nav>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="contact-slot">
+      <nav class="contact-pill" aria-label="底部快捷入口">
+        <a class="pill-action pill-home" href="index.html#home" aria-label="首页">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="house-fill" d="M3.8 10.3 10 4.6a3 3 0 0 1 4 0l6.2 5.7v7.9a2.2 2.2 0 0 1-2.2 2.2H6a2.2 2.2 0 0 1-2.2-2.2z"/><path class="house-door" d="M10 20v-4.8a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V20"/></svg>
+          <span class="pill-caption" aria-hidden="true">首页</span>
+        </a>
+        <a class="pill-action pill-phone" href="tel:13858586583" aria-label="电话" aria-describedby="dock-phone-value">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.3 4.1 1.9 3.6c.2.4.2.9-.1 1.3l-1.7 1.8c1 2.2 2.7 4 5 5l1.8-1.7c.4-.3.9-.3 1.3-.1l3.3 1.9c.6.4.9.8.8 1.6l-.3 2.3c-.1.8-.7 1.3-1.5 1.3C10.1 21.1 3 13.9 3 4.7c0-.8.5-1.5 1.3-1.6l2.5-.3c.7-.1 1.1.1 1.5.7z"/></svg>
+          <span class="pill-caption" id="dock-phone-value">13858586583</span>
+        </a>
+        <button class="pill-action pill-wechat" type="button" aria-haspopup="dialog" aria-controls="wechat-contact" aria-label="微信">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9 16.1c-.7.2-1.4.3-2.2.3-1 0-1.7-.1-2.4-.4l-3 1.1.7-2.4a5.8 5.8 0 0 1-2-4.3c0-3.3 3-6 6.7-6 3.2 0 5.8 1.9 6.5 4.5"/><path d="M14 20.6c.8.3 1.4.4 2.2.4.8 0 1.5-.1 2.1-.4l2.7 1-.7-2.1a4.6 4.6 0 0 0 1.5-3.3c0-2.7-2.4-4.8-5.6-4.8s-5.6 2.1-5.6 4.8c0 1.9 1.5 3.6 3.4 4.4Z"/><path d="M7.7 9.9h.1m4-.1h.1m2.6 6h.1m3.6-.1h.1"/></svg>
+          <span class="pill-caption" aria-hidden="true">微信</span>
+        </button>
+        <a class="pill-action pill-email" href="mailto:2536979602@qq.com" aria-label="邮箱" aria-describedby="dock-email-value">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5.6" width="17.6" height="12.8" rx="2.4"/><path d="m4.2 7.4 6.8 5.3a1.6 1.6 0 0 0 2 0l6.8-5.3"/></svg>
+          <span class="pill-caption" id="dock-email-value">2536979602@qq.com</span>
+        </a>
+      </nav>
+    </div>
+    <nav class="footer-pages" aria-label="章节导航">
+      <div class="footer-top-wrap">
+        <button class="footer-top" type="button" aria-label="返回顶部">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        </button>
+        <span aria-hidden="true">返回顶部</span>
+      </div>
+      <a class="footer-next" href="creator.html" aria-label="下一页，达人合作笔记">
+        <span>下一页<small>达人合作笔记</small></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15m-6-6 6 6-6 6"/></svg>
+      </a>
+    </nav>
+  </div>
+</footer>
 <dialog class="wechat-dialog" id="wechat-contact" aria-labelledby="wechat-title">
   <div class="wechat-contents">
     <form method="dialog"><button class="wechat-close" aria-label="关闭微信二维码" autofocus>×</button></form>
     <h2 id="wechat-title">扫码加微信</h2>
-    <img src="contact/wechat-qr.jpg?v=public2" width="888" height="1131" alt="李慧慧的微信个人二维码">
+    <img src="contact/wechat-qr.jpg" width="888" height="1131" alt="李慧慧的微信个人二维码">
   </div>
 </dialog>
 <dialog class="wechat-dialog" id="dock-contact-value" aria-labelledby="dock-contact-title">
@@ -436,5 +484,6 @@
     <a class="contact-value"></a>
   </div>
 </dialog>
-<!-- End contact shortcuts -->
-</body></html>
+
+</body>
+</html>
